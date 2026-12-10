@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Perhitungan{% endblock %}
+{% block content %}
+<h1>Langkah Perhitungan</h1>
+<p class="sub">Bobot: C1 = {{ '%.4f'|format(ahp.bobot[0]) }}, C2 = {{ '%.4f'|format(ahp.bobot[1]) }}, C3 = {{ '%.4f'|format(ahp.bobot[2]) }} (hasil AHP). Semua kriteria bertipe <b>benefit</b>.</p>
+
+<div class="card">
+  <h2>A. Cara jurnal: rating sub-kriteria AHP</h2>
+  <p class="note" style="margin-top:-6px">Setiap nilai dikelompokkan ke sub-kriteria, lalu nilai = bobot kriteria × bobot sub-kriteria (Krisnayani dkk., 2025, Tabel 4).</p>
+  <div class="grid g3" style="margin-bottom:12px">
+    {% for judul, daftar in [('C1 Jarak', SUB_JARAK), ('C2 Luas parkir', SUB_PARKIR), ('C3 Jenis gedung', JENIS_GEDUNG)] %}
+    <table><tr><th>{{ judul }}</th><th class="n">Bobot sub</th></tr>
+      {% for s in daftar %}<tr><td>{{ s }}</td><td class="n">{{ '%.2f'|format(SUB_BOBOT[loop.index0]) }}</td></tr>{% endfor %}</table>
+    {% endfor %}
+  </div>
+  <table>
+    <tr><th>Alt</th><th>Lokasi</th><th>Kelas C1</th><th>Kelas C2</th><th>Kelas C3</th><th class="n">w1·s1</th><th class="n">w2·s2</th><th class="n">w3·s3</th><th class="n">Total</th><th class="n">Peringkat</th></tr>
+    {% for h in jurnal %}
+    <tr class="{{ 'top' if h.peringkat==1 }}"><td>A{{ loop.index }}</td><td>{{ h.nama }}</td>
+      {% for k in h.kelas %}<td>{{ k }}</td>{% endfor %}
+      {% for v in h.nilai %}<td class="n">{{ '%.4f'|format(v) }}</td>{% endfor %}
+      <td class="n"><b>{{ '%.4f'|format(h.total) }}</b></td><td class="n">{{ h.peringkat }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>B. TOPSIS dengan nilai asli</h2>
+  <p class="note" style="margin-top:-6px">C3 jenis gedung diubah ke skor: {% for g,s in SKOR_GEDUNG.items() %}{{ g }} = {{ s }}{{ ', ' if not loop.last }}{% endfor %}.</p>
+
+  <h2 style="font-size:15px">B.1 Matriks keputusan (X)</h2>
+  <table>
+    <tr><th>Alt</th><th>Lokasi</th><th class="n">C1 (km)</th><th class="n">C2 (m²)</th><th class="n">C3 (skor)</th></tr>
+    {% for i in range(d.lokasi|length) %}<tr><td>A{{ i+1 }}</td><td>{{ d.lokasi[i].nama }}</td>{% for v in tp.X[i] %}<td class="n">{{ '%g'|format(v) }}</td>{% endfor %}</tr>{% endfor %}
+    <tr><td></td><td><b>√Σx²</b></td>{% for v in tp.pembagi %}<td class="n"><b>{{ '%.4f'|format(v) }}</b></td>{% endfor %}</tr>
+  </table>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div>
+      <h2 style="font-size:15px">B.2 Normalisasi (R)</h2>
+      <div class="rumus">r<sub>ij</sub> = x<sub>ij</sub> / √(Σ<sub>i</sub> x<sub>ij</sub>²)</div>
+      <table><tr><th>Alt</th><th class="n">C1</th><th class="n">C2</th><th class="n">C3</th></tr>
+        {% for r in tp.R %}<tr><td>A{{ loop.index }}</td>{% for v in r %}<td class="n">{{ '%.4f'|format(v) }}</td>{% endfor %}</tr>{% endfor %}</table>
+    </div>
+    <div>
+      <h2 style="font-size:15px">B.3 Normalisasi terbobot (Y)</h2>
+      <div class="rumus">y<sub>ij</sub> = w<sub>j</sub> · r<sub>ij</sub></div>
+      <table><tr><th>Alt</th><th class="n">C1</th><th class="n">C2</th><th class="n">C3</th></tr>
+        {% for r in tp.Y %}<tr><td>A{{ loop.index }}</td>{% for v in r %}<td class="n">{{ '%.4f'|format(v) }}</td>{% endfor %}</tr>{% endfor %}
+        <tr><td><b>A⁺</b></td>{% for v in tp.a_plus %}<td class="n"><b>{{ '%.4f'|format(v) }}</b></td>{% endfor %}</tr>
+        <tr><td><b>A⁻</b></td>{% for v in tp.a_min %}<td class="n"><b>{{ '%.4f'|format(v) }}</b></td>{% endfor %}</tr></table>
+    </div>
+  </div>
+
+  <h2 style="font-size:15px;margin-top:16px">B.4 Jarak ke solusi ideal dan nilai preferensi</h2>
+  <div class="rumus">D<sub>i</sub>⁺ = √Σ(y<sub>ij</sub> − A<sub>j</sub>⁺)² &nbsp;·&nbsp; D<sub>i</sub>⁻ = √Σ(y<sub>ij</sub> − A<sub>j</sub>⁻)² &nbsp;·&nbsp; C<sub>i</sub> = D<sub>i</sub>⁻ / (D<sub>i</sub>⁺ + D<sub>i</sub>⁻)</div>
+  <table>
+    <tr><th>Alt</th><th>Lokasi</th><th class="n">D⁺</th><th class="n">D⁻</th><th class="n">C<sub>i</sub></th><th class="n">Peringkat</th></tr>
+    {% for h in tp.hasil %}<tr class="{{ 'top' if h.peringkat==1 }}"><td>A{{ loop.index }}</td><td>{{ h.nama }}</td><td class="n">{{ '%.4f'|format(h.d_plus) }}</td><td class="n">{{ '%.4f'|format(h.d_min) }}</td><td class="n"><b>{{ '%.4f'|format(h.nilai) }}</b></td><td class="n">{{ h.peringkat }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

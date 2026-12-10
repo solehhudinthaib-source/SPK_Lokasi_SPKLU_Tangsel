@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Data Lokasi{% endblock %}
+{% block content %}
+<h1>Data Calon Lokasi (Alternatif)</h1>
+<p class="sub">Jarak ke SPKLU terdekat dihitung otomatis dari koordinat (jarak garis lurus) terhadap {{ d.spklu|length }} SPKLU yang sudah ada.</p>
+
+<div class="card">
+  <h2 id="judul-form">Tambah lokasi</h2>
+  <form method="post" action="{{ url_for('lokasi_simpan') }}" class="form" id="f">
+    <input type="hidden" name="id" id="f-id">
+    <div><label>Nama lokasi</label><input name="nama" id="f-nama" required></div>
+    <div><label>Kecamatan</label><input name="kecamatan" id="f-kec"></div>
+    <div><label>Jenis gedung</label><select name="jenis_gedung" id="f-jg">{% for g in JENIS_GEDUNG %}<option>{{ g }}</option>{% endfor %}</select></div>
+    <div><label>Latitude</label><input name="lat" id="f-lat" required placeholder="-6.34"></div>
+    <div><label>Longitude</label><input name="lon" id="f-lon" required placeholder="106.73"></div>
+    <div><label>Luas parkir (m²)</label><input name="parkir_m2" id="f-pk" required></div>
+    <div><label>Sumber data parkir</label><input name="sumber_parkir" id="f-src" placeholder="OpenStreetMap / survei"></div>
+    <div style="grid-column:1/-1;display:flex;gap:8px">
+      <button class="btn btn-p">Simpan</button>
+      <button type="button" class="btn btn-g" onclick="resetForm()">Batal</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Daftar calon lokasi</h2>
+    <form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('Kembalikan semua data ke data awal penelitian?')"><button class="btn btn-g btn-s">Kembalikan data awal</button></form></div>
+  <table>
+    <tr><th>No</th><th>Lokasi</th><th>Kecamatan</th><th>Jenis gedung (C3)</th><th class="n">Jarak C1 (km)</th><th>SPKLU terdekat</th><th class="n">Parkir C2 (m²)</th><th>Sumber parkir</th><th></th></tr>
+    {% for L in d.lokasi %}
+    <tr>
+      <td>A{{ loop.index }}</td><td>{{ L.nama }}</td><td>{{ L.kecamatan }}</td><td>{{ L.jenis_gedung }}</td>
+      <td class="n">{{ '%.2f'|format(L.jarak_km) }}</td><td class="note">{{ L.spklu_terdekat }}</td>
+      <td class="n">{{ '{:,.0f}'.format(L.parkir_m2).replace(',', '.') }}</td>
+      <td>{% if 'Estimasi' in L.sumber_parkir %}<span class="badge b-est">{{ L.sumber_parkir }}</span>{% else %}{{ L.sumber_parkir }}{% endif %}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-g btn-s" onclick='ubah({{ L|tojson }})'>Ubah</button>
+        <form method="post" action="{{ url_for('lokasi_hapus', i=L.id) }}" style="display:inline" onsubmit="return confirm('Hapus {{ L.nama }}?')"><button class="btn btn-d btn-s">Hapus</button></form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="note">Lokasi berlabel <span class="badge b-est">Estimasi</span> belum memiliki poligon parkir di OpenStreetMap; luasnya diperkirakan dari citra satelit dan sebaiknya dicek ulang dengan survei.</p>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+function ubah(L){
+  document.getElementById('judul-form').textContent='Ubah lokasi: '+L.nama;
+  for (const [k,v] of Object.entries({id:L.id,nama:L.nama,kec:L.kecamatan,jg:L.jenis_gedung,lat:L.lat,lon:L.lon,pk:L.parkir_m2,src:L.sumber_parkir}))
+    document.getElementById('f-'+k).value=v;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetForm(){document.getElementById('f').reset();document.getElementById('f-id').value='';document.getElementById('judul-form').textContent='Tambah lokasi';}
+</script>
+{% endblock %}

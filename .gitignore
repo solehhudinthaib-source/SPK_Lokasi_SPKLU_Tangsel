@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+aplikasi_spk_spklu/data/data.json
+# PDF jurnal tidak diunggah (hak cipta penerbit); lihat daftar pustaka di README
+data/Jurnal_*.pdf
+~$*

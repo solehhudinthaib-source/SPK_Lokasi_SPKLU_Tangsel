@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% endblock %}
+{% block content %}
+<h1>Dashboard Rekomendasi Lokasi SPKLU</h1>
+<p class="sub">Membantu memilih lokasi pemasangan Stasiun Pengisian Kendaraan Listrik Umum (SPKLU) baru di Kota Tangerang Selatan agar persebarannya lebih merata.</p>
+
+<div class="grid g4">
+  <div class="stat"><span>Calon lokasi</span><b>{{ d.lokasi|length }}</b></div>
+  <div class="stat"><span>SPKLU yang sudah ada (Google Maps)</span><b>{{ d.spklu|length }}</b></div>
+  <div class="stat"><span>Konsistensi AHP (CR)</span><b>{{ '%.4f'|format(ahp.CR) }}</b>{% if ahp.konsisten %}<span class="badge b-ok">Konsisten</span>{% else %}<span class="badge b-bad">Tidak konsisten</span>{% endif %}</div>
+  <div class="stat volt"><span>Rekomendasi utama (TOPSIS)</span><b style="font-size:17px">{{ urut[0].nama }}</b><span>Nilai preferensi {{ '%.4f'|format(urut[0].nilai) }}</span></div>
+</div>
+
+<div class="grid g2" style="margin-top:20px">
+  <div class="card">
+    <h2>Peta calon lokasi &amp; SPKLU yang sudah ada</h2>
+    <div id="peta"></div>
+    <p class="note">● biru = calon lokasi (makin besar = nilai TOPSIS makin tinggi; kuning = peringkat 1) · ● merah kecil = SPKLU yang sudah ada. Peta © OpenStreetMap.</p>
+  </div>
+  <div class="card">
+    <h2>Peringkat TOPSIS</h2>
+    <table>
+      <tr><th>#</th><th>Lokasi</th><th class="n">Jarak</th><th style="width:34%">Nilai Ci</th></tr>
+      {% for h in urut %}
+      <tr class="{{ 'top' if h.peringkat==1 }}"><td>{{ h.peringkat }}</td><td>{{ h.nama }}</td>
+        <td class="n" style="white-space:nowrap">{{ '%.2f'|format(lok[h.nama].jarak_km) }} km</td>
+        <td><div class="bar"><i style="width:{{ (h.nilai*100)|round(1) }}%"></i></div><span class="note">{{ '%.4f'|format(h.nilai) }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Catatan analisis</h2>
+  <ul>
+    <li>Bobot kriteria memakai matriks AHP jurnal Krisnayani dkk. (2025): jarak {{ '%.3f'|format(ahp.bobot[0]) }}, luas parkir {{ '%.3f'|format(ahp.bobot[1]) }}, jenis gedung {{ '%.3f'|format(ahp.bobot[2]) }}.</li>
+    <li>Dengan cara rating sub-kriteria jurnal, <b>{{ seri }} lokasi</b> mendapat nilai yang sama (seri di peringkat 1), karena semua jarak di Tangerang Selatan berada di bawah 5 km. TOPSIS memakai nilai asli (km dan m²) sehingga dapat membedakan lokasi-lokasi tersebut.</li>
+    <li>Korelasi peringkat Spearman antara cara jurnal dan TOPSIS: <b>{{ '%.3f'|format(rs) }}</b>.</li>
+  </ul>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+const D = {{ peta|safe }};
+const m = L.map('peta').setView([-6.315, 106.715], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© OpenStreetMap'}).addTo(m);
+D.spklu.forEach(s => L.circleMarker([s.lat, s.lon], {radius: 5, color: '#7f1d1d', fillColor: '#ef4444', fillOpacity: .95, weight: 1.5}).bindTooltip(s.nama).addTo(m));
+const maks = Math.max(...D.lokasi.map(l => l.nilai));
+D.lokasi.forEach(l => {
+  const top = l.nilai === maks;
+  L.circleMarker([l.lat, l.lon], {radius: 6 + 12 * l.nilai, color: top ? '#0e1a2b' : '#1f6feb', fillColor: top ? '#f6c90e' : '#1f6feb', fillOpacity: .75, weight: 2})
+   .bindPopup(`<b>${l.nama}</b><br>${l.jenis_gedung}<br>Jarak ke SPKLU: ${l.jarak_km.toFixed(2)} km<br>Parkir: ${l.parkir_m2.toLocaleString('id-ID')} m²<br>Nilai TOPSIS: ${l.nilai.toFixed(4)}`).addTo(m);
+});
+</script>
+{% endblock %}

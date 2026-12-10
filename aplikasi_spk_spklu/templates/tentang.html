@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Tentang{% endblock %}
+{% block content %}
+<h1>Tentang Aplikasi</h1>
+<p class="sub">SPK Pemilihan Lokasi SPKLU di Kota Tangerang Selatan menggunakan AHP dan TOPSIS.</p>
+<div class="grid g2">
+<div class="card">
+  <h2>Kelompok 1 – 06TPLE003</h2>
+  <table>
+    <tr><th>Nama</th><th>NIM</th></tr>
+    <tr><td>Aida Salsabila</td><td>231011450071</td></tr>
+    <tr><td>Firli Ardiansyah</td><td>231011450424</td></tr>
+    <tr><td>Miranda Rahma Oktaviani</td><td>231011401143</td></tr>
+    <tr><td>Riyon Amisela</td><td>231011450530</td></tr>
+    <tr><td>Solehudin Thaib</td><td>231011450099</td></tr>
+  </table>
+  <p class="note">Mata kuliah Sistem Pengambil Keputusan · Dosen: Ahmad Fauzi, M.Kom. · Universitas Pamulang 2026</p>
+</div>
+<div class="card">
+  <h2>Sumber data</h2>
+  <ul>
+    <li><b>Kriteria, skala sub-kriteria, dan matriks AHP:</b> Krisnayani, N. M. G. A., Kumara, I N. S., Setiawan, I N., Ariastina, W. G., Sukerayasa, I W., Giriantari, I. A. D., &amp; Santiari, D. A. S. (2025). Perancangan SPKLU Sepeda Motor Listrik dan Pemilihan Lokasi Pemasangan di Bali Selatan. <i>Jurnal SPEKTRUM</i>, 12(4), 19–29.</li>
+    <li><b>Pembanding kriteria SPKLU:</b> Lesmana, A. S., &amp; Gunarta, I K. (2025). Analisis Pemilihan Lokasi SPKLU di DKI Jakarta Menggunakan GIS dan AHP. <i>Jurnal Impresi Indonesia</i>, 4(12). doi:10.58344/jii.v4i12.7258</li>
+    <li><b>SPKLU yang sudah ada:</b> {{ d.info.sumber_spklu }} – {{ d.spklu|length }} titik.</li>
+    <li><b>Luas parkir:</b> {{ d.info.sumber_parkir }}.</li>
+    <li><b>Peta:</b> © kontributor OpenStreetMap.</li>
+  </ul>
+</div>
+</div>
+<div class="card">
+  <h2>Keterbatasan</h2>
+  <ul>
+    <li>Jarak dihitung sebagai garis lurus (haversine), bukan jarak tempuh jalan.</li>
+    <li>Luas parkir sebagian berupa estimasi citra satelit dan perlu diverifikasi dengan survei lapangan.</li>
+    <li>Bobot AHP berasal dari studi kasus Bali Selatan, sehingga belum tentu sama dengan prioritas pemangku kepentingan di Tangerang Selatan.</li>
+    <li>Data tersimpan di file <code>data/data.json</code>; tombol "Kembalikan data awal" memulihkan data penelitian.</li>
+  </ul>
+</div>
+{% endblock %}

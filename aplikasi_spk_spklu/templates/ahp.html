@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Bobot AHP{% endblock %}
+{% block content %}
+<h1>Pembobotan Kriteria dengan AHP</h1>
+<p class="sub">Matriks perbandingan berpasangan awal diambil dari Tabel 1 jurnal Krisnayani dkk. (2025). Nilainya dapat diubah untuk simulasi.</p>
+
+<div class="grid g2">
+<div class="card">
+  <h2>1. Matriks perbandingan berpasangan</h2>
+  <table>
+    <tr><th>Kriteria</th>{% for k in KRITERIA %}<th class="n">{{ k.kode }}</th>{% endfor %}</tr>
+    {% for i in range(3) %}<tr><td>{{ KRITERIA[i].kode }} {{ KRITERIA[i].nama }}</td>{% for j in range(3) %}<td class="n">{{ '%.4f'|format(ahp.A[i][j]) }}</td>{% endfor %}</tr>{% endfor %}
+    <tr><td><b>Jumlah kolom</b></td>{% for v in ahp.jumlah_kolom %}<td class="n"><b>{{ '%.4f'|format(v) }}</b></td>{% endfor %}</tr>
+  </table>
+  <form method="post" style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end">
+    <div><label>C1 terhadap C2</label><input name="a12" value="{{ '%g'|format(ahp.A[0][1]) }}"></div>
+    <div><label>C1 terhadap C3</label><input name="a13" value="{{ '%g'|format(ahp.A[0][2]) }}"></div>
+    <div><label>C2 terhadap C3</label><input name="a23" value="{{ '%.4g'|format(ahp.A[1][2]) }}"></div>
+    <button class="btn btn-p">Hitung ulang</button>
+  </form>
+  <p class="note">Nilai di bawah diagonal terisi otomatis sebagai kebalikannya (a<sub>ji</sub> = 1/a<sub>ij</sub>). Contoh: C2 terhadap C3 = 1/3 ditulis 0.3333.</p>
+  <p class="note">Skala Saaty: 1 = sama penting, 3 = sedikit lebih penting, 5 = lebih penting, 7 = sangat lebih penting, 9 = mutlak lebih penting.</p>
+</div>
+
+<div class="card">
+  <h2>2. Normalisasi dan bobot prioritas</h2>
+  <table>
+    <tr><th>Kriteria</th>{% for k in KRITERIA %}<th class="n">{{ k.kode }}</th>{% endfor %}<th class="n">Bobot (w)</th></tr>
+    {% for i in range(3) %}<tr><td>{{ KRITERIA[i].kode }}</td>{% for j in range(3) %}<td class="n">{{ '%.4f'|format(ahp.N[i][j]) }}</td>{% endfor %}<td class="n"><b>{{ '%.4f'|format(ahp.bobot[i]) }}</b></td></tr>{% endfor %}
+  </table>
+  <div class="rumus">a<sub>ij</sub>' = a<sub>ij</sub> / Σ<sub>i</sub> a<sub>ij</sub> &nbsp;&nbsp;·&nbsp;&nbsp; w<sub>i</sub> = (1/n) Σ<sub>j</sub> a<sub>ij</sub>'</div>
+  <h2 style="margin-top:16px">3. Uji konsistensi</h2>
+  <table>
+    <tr><th>Kriteria</th><th class="n">(A·w)<sub>i</sub></th><th class="n">(A·w)<sub>i</sub> / w<sub>i</sub></th></tr>
+    {% for i in range(3) %}<tr><td>{{ KRITERIA[i].kode }}</td><td class="n">{{ '%.4f'|format(ahp.Aw[i]) }}</td><td class="n">{{ '%.4f'|format(ahp.Aw[i]/ahp.bobot[i]) }}</td></tr>{% endfor %}
+  </table>
+  <div class="rumus">λ<sub>maks</sub> = {{ '%.4f'|format(ahp.lambda_maks) }} · CI = (λ<sub>maks</sub> − n)/(n − 1) = {{ '%.5f'|format(ahp.CI) }} · RI = {{ ahp.RI }} · CR = CI/RI = <b>{{ '%.4f'|format(ahp.CR) }}</b></div>
+  {% if ahp.konsisten %}<span class="badge b-ok">CR &lt; 0,10 → penilaian konsisten</span>{% else %}<span class="badge b-bad">CR ≥ 0,10 → penilaian perlu diperbaiki</span>{% endif %}
+  <p class="note">Jurnal melaporkan bobot 0,67 / 0,09 / 0,24 dan CR = 0,0068 (pembulatan 2 desimal). Perhitungan tanpa pembulatan menghasilkan CR = 0,0061; keduanya konsisten.</p>
+</div>
+</div>
+{% endblock %}

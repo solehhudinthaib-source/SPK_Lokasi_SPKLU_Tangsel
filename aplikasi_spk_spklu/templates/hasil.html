@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Hasil & Sensitivitas{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:start">
+  <div><h1>Hasil Rekomendasi &amp; Uji Sensitivitas</h1>
+  <p class="sub">Perbandingan cara jurnal (rating sub-kriteria) dengan TOPSIS, diurutkan berdasarkan peringkat TOPSIS.</p></div>
+  <button class="btn btn-v" onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>Peringkat TOPSIS</th><th>Lokasi</th><th>Jenis gedung</th><th class="n">Jarak (km)</th><th class="n">Parkir (m²)</th><th class="n">Nilai jurnal</th><th class="n">Peringkat jurnal</th><th class="n">Nilai TOPSIS</th></tr>
+    {% for b in baris %}
+    <tr class="{{ 'top' if b.t.peringkat==1 }}">
+      <td>{% if b.t.peringkat==1 %}<span class="badge b-1">1 · Rekomendasi</span>{% else %}{{ b.t.peringkat }}{% endif %}</td>
+      <td>{{ b.L.nama }}</td><td>{{ b.L.jenis_gedung }}</td>
+      <td class="n">{{ '%.2f'|format(b.L.jarak_km) }}</td><td class="n">{{ '{:,.0f}'.format(b.L.parkir_m2).replace(',', '.') }}</td>
+      <td class="n">{{ '%.4f'|format(b.j.total) }}</td><td class="n">{{ b.j.peringkat }}</td><td class="n"><b>{{ '%.4f'|format(b.t.nilai) }}</b></td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="note">Korelasi peringkat Spearman (cara jurnal vs TOPSIS) r<sub>s</sub> = {{ '%.3f'|format(rs) }}. Peringkat yang sama pada cara jurnal menandakan nilai seri.</p>
+</div>
+
+<div class="card">
+  <h2>Uji sensitivitas bobot (TOPSIS)</h2>
+  <p class="note" style="margin-top:-6px">Bobot satu kriteria diubah dari 0,1 sampai 0,9; bobot dua kriteria lain disesuaikan secara proporsional. Tabel menunjukkan lokasi peringkat 1 pada setiap skenario.</p>
+  <table>
+    <tr><th>Kriteria yang diubah</th>{% for r in sens[0].baris %}<th class="n">w = {{ '%.1f'|format(r.w) }}</th>{% endfor %}</tr>
+    {% for s in sens %}
+    <tr><td>{{ s.kriteria }}</td>{% for r in s.baris %}<td class="n" title="{{ '%.4f'|format(r.nilai) }}" style="{{ 'background:#fff8d6' if r.terbaik != baris[0].L.nama }}">{{ r.terbaik.split(' (')[0] }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  <p class="note">Sel berwarna kuning = pemenang berbeda dari rekomendasi utama ({{ baris[0].L.nama }}).</p>
+</div>
+{% endblock %}

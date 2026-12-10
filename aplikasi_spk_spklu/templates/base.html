@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SPK Lokasi SPKLU{% endblock %} – Tangerang Selatan</title>
+<style>
+:root{--navy:#0e1a2b;--navy2:#16263d;--volt:#f6c90e;--blue:#1f6feb;--ink:#1d2433;--muted:#5b6475;--line:#dfe4ec;--bg:#f3f5f9;--ok:#127a3e;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px}
+header{background:var(--navy);color:#fff;padding:0 28px;display:flex;align-items:center;gap:28px;position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0;font-weight:700;letter-spacing:.3px}
+.brand .bolt{background:var(--volt);color:var(--navy);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:19px}
+.brand small{display:block;font-weight:400;color:#9fb0c8;font-size:11.5px;letter-spacing:0}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#c9d4e5;text-decoration:none;padding:20px 14px;border-bottom:3px solid transparent;font-size:14px}
+nav a:hover{color:#fff}
+nav a.aktif{color:#fff;border-bottom-color:var(--volt)}
+main{max-width:1220px;margin:0 auto;padding:26px 28px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+h2{font-size:17px;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:20px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;border-left:4px solid var(--blue)}
+.stat b{display:block;font-size:24px;margin-top:4px}
+.stat span{color:var(--muted);font-size:12.5px}
+.stat.volt{border-left-color:var(--volt)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--navy2);color:#fff;font-weight:600;text-align:left;padding:8px 10px;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#f8fafc}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.top td{background:#fff8d6 !important;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
+.b-ok{background:#dcf5e5;color:var(--ok)}.b-bad{background:#fde3e1;color:var(--bad)}.b-est{background:#fff1c2;color:#7a5a00}.b-1{background:var(--volt);color:var(--navy)}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:16px}
+.flash.ok{background:#dcf5e5;color:var(--ok)}.flash.error{background:#fde3e1;color:var(--bad)}
+.btn{display:inline-block;border:0;border-radius:7px;padding:8px 14px;font-size:13.5px;cursor:pointer;text-decoration:none;font-weight:600}
+.btn-p{background:var(--blue);color:#fff}.btn-v{background:var(--volt);color:var(--navy)}.btn-g{background:#e7ebf2;color:var(--ink)}.btn-d{background:#fde3e1;color:var(--bad)}
+.btn-s{padding:4px 9px;font-size:12px}
+input,select{padding:7px 9px;border:1px solid #c7cfdb;border-radius:6px;font-size:13.5px;width:100%}
+label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:4px}
+.form{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr 1fr 1fr 1.3fr;gap:10px;align-items:end}
+.rumus{background:#f4f7fb;border-left:3px solid var(--blue);padding:10px 14px;font-family:Cambria,"Times New Roman",serif;font-size:15px;margin:10px 0}
+.note{font-size:12.5px;color:var(--muted)}
+.bar{height:9px;background:#e7ebf2;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#38bdf8)}
+#peta{height:430px;border-radius:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{header,form,.btn,footer{display:none}main{max-width:none;padding:0}.card{break-inside:avoid}}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header>
+  <div class="brand"><div class="bolt">⚡</div><div>SPK Lokasi SPKLU<small>Kota Tangerang Selatan · AHP + TOPSIS</small></div></div>
+  <nav>
+    {% set p = request.endpoint %}
+    <a href="{{ url_for('dashboard') }}" class="{{ 'aktif' if p=='dashboard' }}">Dashboard</a>
+    <a href="{{ url_for('lokasi') }}" class="{{ 'aktif' if p=='lokasi' }}">Data Lokasi</a>
+    <a href="{{ url_for('ahp') }}" class="{{ 'aktif' if p=='ahp' }}">Bobot AHP</a>
+    <a href="{{ url_for('perhitungan') }}" class="{{ 'aktif' if p=='perhitungan' }}">Perhitungan</a>
+    <a href="{{ url_for('hasil') }}" class="{{ 'aktif' if p=='hasil' }}">Hasil &amp; Sensitivitas</a>
+    <a href="{{ url_for('tentang') }}" class="{{ 'aktif' if p=='tentang' }}">Tentang</a>
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>SPK Pemilihan Lokasi SPKLU · Kelompok 1 · Sistem Pengambil Keputusan · Universitas Pamulang 2026</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

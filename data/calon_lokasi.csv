@@ -1,0 +1,16 @@
+no,lokasi,kecamatan,jenis_gedung,lat,lon,jarak_spklu_km,spklu_terdekat,luas_parkir_m2,sumber_parkir
+1,Universitas Pamulang Kampus 1 (Jl. Surya Kencana),Pamulang,Fasilitas Umum,-6.3444998,106.7370246,1.99,SPKLU PLN (MP49+3HX),726,OpenStreetMap
+2,Universitas Pamulang Kampus Viktor,Setu,Fasilitas Umum,-6.3461906,106.6916986,3.02,SPKLU PLN (MP49+3HX),1400,Estimasi citra satelit
+3,Pamulang Square,Pamulang,Tempat Perbelanjaan,-6.3427582,106.7251485,0.72,SPKLU PLN (MP49+3HX),7655,OpenStreetMap
+4,RSUD Kota Tangerang Selatan,Pamulang,Penginapan dan Rumah Sakit,-6.3375402,106.7386001,2.31,SPKLU PLN (MP49+3HX),983,OpenStreetMap
+5,Situ Gintung,Ciputat Timur,Tempat Rekreasi,-6.3061813,106.7630838,0.76,SPKLU Starvo FK UIN,350,Estimasi citra satelit
+6,Situ Pamulang,Pamulang,Tempat Rekreasi,-6.3315298,106.7421038,1.61,SPKLU Dayagreen Jl. Dewi Sartika,200,Estimasi citra satelit
+7,Kawasan Puspiptek BRIN,Setu,Fasilitas Umum,-6.3531804,106.6672317,4.56,SPKLU SPBU Pertamina 34-15311,1155,OpenStreetMap
+8,Bintaro Jaya Xchange Mall,Pondok Aren,Tempat Perbelanjaan,-6.2856725,106.7280035,0.08,SPKLU Voltron Bintaro Jaya Xchange,8703,OpenStreetMap
+9,Stasiun Sudimara,Pondok Aren,Fasilitas Umum,-6.2968441,106.7126471,0.30,SPKLU HVT Rest Area KM VII,3272,OpenStreetMap
+10,UIN Syarif Hidayatullah Jakarta,Ciputat Timur,Fasilitas Umum,-6.306661,106.756196,0.00,SPKLU Starvo FK UIN,1500,Estimasi citra satelit
+11,Stasiun Rawa Buntu,Serpong,Fasilitas Umum,-6.314884,106.6761518,1.33,Terra Charge Ruko Sektor 1.3 BSD,13482,OpenStreetMap
+12,Ocean Park BSD,Serpong,Tempat Rekreasi,-6.2922192,106.6695373,0.29,SPKLU Dayagreen Ocean BSD,20255,OpenStreetMap
+13,Institut Teknologi Indonesia,Serpong,Fasilitas Umum,-6.3441192,106.6759687,4.35,SPKLU Dayagreen Jl. Ciater Raya,1908,OpenStreetMap
+14,Universitas Terbuka Pondok Cabe,Pamulang,Fasilitas Umum,-6.3416213,106.7590142,1.20,BlueCharge Trans Optima,1145,OpenStreetMap
+15,Pasar Jengkol,Setu,Tempat Perbelanjaan,-6.3516781,106.6902377,3.27,SPKLU PLN (MP49+3HX),250,Estimasi citra satelit

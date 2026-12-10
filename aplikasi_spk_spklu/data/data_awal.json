@@ -1,0 +1,472 @@
+{
+ "lokasi": [
+  {
+   "id": 1,
+   "nama": "Universitas Pamulang Kampus 1 (Jl. Surya Kencana)",
+   "kecamatan": "Pamulang",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.3444998,
+   "lon": 106.7370246,
+   "jarak_km": 1.99,
+   "spklu_terdekat": "SPKLU PLN (MP49+3HX)",
+   "parkir_m2": 726.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 2,
+   "nama": "Universitas Pamulang Kampus Viktor",
+   "kecamatan": "Setu",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.3461906,
+   "lon": 106.6916986,
+   "jarak_km": 3.02,
+   "spklu_terdekat": "SPKLU PLN (MP49+3HX)",
+   "parkir_m2": 1400.0,
+   "sumber_parkir": "Estimasi citra satelit"
+  },
+  {
+   "id": 3,
+   "nama": "Pamulang Square",
+   "kecamatan": "Pamulang",
+   "jenis_gedung": "Tempat Perbelanjaan",
+   "lat": -6.3427582,
+   "lon": 106.7251485,
+   "jarak_km": 0.72,
+   "spklu_terdekat": "SPKLU PLN (MP49+3HX)",
+   "parkir_m2": 7655.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 4,
+   "nama": "RSUD Kota Tangerang Selatan",
+   "kecamatan": "Pamulang",
+   "jenis_gedung": "Penginapan dan Rumah Sakit",
+   "lat": -6.3375402,
+   "lon": 106.7386001,
+   "jarak_km": 2.31,
+   "spklu_terdekat": "SPKLU PLN (MP49+3HX)",
+   "parkir_m2": 983.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 5,
+   "nama": "Situ Gintung",
+   "kecamatan": "Ciputat Timur",
+   "jenis_gedung": "Tempat Rekreasi",
+   "lat": -6.3061813,
+   "lon": 106.7630838,
+   "jarak_km": 0.76,
+   "spklu_terdekat": "SPKLU Starvo FK UIN",
+   "parkir_m2": 350.0,
+   "sumber_parkir": "Estimasi citra satelit"
+  },
+  {
+   "id": 6,
+   "nama": "Situ Pamulang",
+   "kecamatan": "Pamulang",
+   "jenis_gedung": "Tempat Rekreasi",
+   "lat": -6.3315298,
+   "lon": 106.7421038,
+   "jarak_km": 1.61,
+   "spklu_terdekat": "SPKLU Dayagreen Jl. Dewi Sartika",
+   "parkir_m2": 200.0,
+   "sumber_parkir": "Estimasi citra satelit"
+  },
+  {
+   "id": 7,
+   "nama": "Kawasan Puspiptek BRIN",
+   "kecamatan": "Setu",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.3531804,
+   "lon": 106.6672317,
+   "jarak_km": 4.56,
+   "spklu_terdekat": "SPKLU SPBU Pertamina 34-15311",
+   "parkir_m2": 1155.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 8,
+   "nama": "Bintaro Jaya Xchange Mall",
+   "kecamatan": "Pondok Aren",
+   "jenis_gedung": "Tempat Perbelanjaan",
+   "lat": -6.2856725,
+   "lon": 106.7280035,
+   "jarak_km": 0.08,
+   "spklu_terdekat": "SPKLU Voltron Bintaro Jaya Xchange",
+   "parkir_m2": 8703.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 9,
+   "nama": "Stasiun Sudimara",
+   "kecamatan": "Pondok Aren",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.2968441,
+   "lon": 106.7126471,
+   "jarak_km": 0.3,
+   "spklu_terdekat": "SPKLU HVT Rest Area KM VII",
+   "parkir_m2": 3272.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 10,
+   "nama": "UIN Syarif Hidayatullah Jakarta",
+   "kecamatan": "Ciputat Timur",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.306661,
+   "lon": 106.756196,
+   "jarak_km": 0.0,
+   "spklu_terdekat": "SPKLU Starvo FK UIN",
+   "parkir_m2": 1500.0,
+   "sumber_parkir": "Estimasi citra satelit"
+  },
+  {
+   "id": 11,
+   "nama": "Stasiun Rawa Buntu",
+   "kecamatan": "Serpong",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.314884,
+   "lon": 106.6761518,
+   "jarak_km": 1.33,
+   "spklu_terdekat": "Terra Charge Ruko Sektor 1.3 BSD",
+   "parkir_m2": 13482.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 12,
+   "nama": "Ocean Park BSD",
+   "kecamatan": "Serpong",
+   "jenis_gedung": "Tempat Rekreasi",
+   "lat": -6.2922192,
+   "lon": 106.6695373,
+   "jarak_km": 0.29,
+   "spklu_terdekat": "SPKLU Dayagreen Ocean BSD",
+   "parkir_m2": 20255.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 13,
+   "nama": "Institut Teknologi Indonesia",
+   "kecamatan": "Serpong",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.3441192,
+   "lon": 106.6759687,
+   "jarak_km": 4.35,
+   "spklu_terdekat": "SPKLU Dayagreen Jl. Ciater Raya",
+   "parkir_m2": 1908.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 14,
+   "nama": "Universitas Terbuka Pondok Cabe",
+   "kecamatan": "Pamulang",
+   "jenis_gedung": "Fasilitas Umum",
+   "lat": -6.3416213,
+   "lon": 106.7590142,
+   "jarak_km": 1.2,
+   "spklu_terdekat": "BlueCharge Trans Optima",
+   "parkir_m2": 1145.0,
+   "sumber_parkir": "OpenStreetMap"
+  },
+  {
+   "id": 15,
+   "nama": "Pasar Jengkol",
+   "kecamatan": "Setu",
+   "jenis_gedung": "Tempat Perbelanjaan",
+   "lat": -6.3516781,
+   "lon": 106.6902377,
+   "jarak_km": 3.27,
+   "spklu_terdekat": "SPKLU PLN (MP49+3HX)",
+   "parkir_m2": 250.0,
+   "sumber_parkir": "Estimasi citra satelit"
+  }
+ ],
+ "spklu": [
+  {
+   "nama": "SPKLU PLN (MP49+3HX)",
+   "lat": -6.3447668,
+   "lon": 106.7189776
+  },
+  {
+   "nama": "SPKLU Dayagreen Jl. Dewi Sartika",
+   "lat": -6.3173098,
+   "lon": 106.7450022
+  },
+  {
+   "nama": "SPKLU Charge+ (PM4M+5RQ)",
+   "lat": -6.2945295,
+   "lon": 106.6846201
+  },
+  {
+   "nama": "SPKLU HVT Rest Area KM VII",
+   "lat": -6.2950859,
+   "lon": 106.7147594
+  },
+  {
+   "nama": "SPKLU Dayagreen Jl. Ciater Raya",
+   "lat": -6.3156858,
+   "lon": 106.7030419
+  },
+  {
+   "nama": "SPKLU Charge+ Jl. Raya Bojongsari",
+   "lat": -6.378392,
+   "lon": 106.746244
+  },
+  {
+   "nama": "SPKLU (MJVV+HXV)",
+   "lat": -6.303998,
+   "lon": 106.6434546
+  },
+  {
+   "nama": "SPKLU Voltron BSD Sunburst",
+   "lat": -6.2990479,
+   "lon": 106.6645639
+  },
+  {
+   "nama": "SPKLU Starvo FK UIN",
+   "lat": -6.3066822,
+   "lon": 106.7562257
+  },
+  {
+   "nama": "SPKLU Jl. BSD Boulevard Utara",
+   "lat": -6.2889714,
+   "lon": 106.6503109
+  },
+  {
+   "nama": "SPKLU urban Jl. Raya Bukit Sarua",
+   "lat": -6.318753,
+   "lon": 106.713213
+  },
+  {
+   "nama": "SPKLU Chargeplus Metro Pondok Indah",
+   "lat": -6.287222,
+   "lon": 106.779281
+  },
+  {
+   "nama": "SPKLU Dayagreen Jl. Lengkong",
+   "lat": -6.2951619,
+   "lon": 106.6868357
+  },
+  {
+   "nama": "SPKLU Voltron Bintaro Plaza",
+   "lat": -6.2727214,
+   "lon": 106.7429079
+  },
+  {
+   "nama": "SPKLU Voltron Jl. Lkr. Jaya",
+   "lat": -6.2857762,
+   "lon": 106.7292823
+  },
+  {
+   "nama": "SPKLU Terra Charge Pd. Cabe Golf",
+   "lat": -6.3542171,
+   "lon": 106.7641067
+  },
+  {
+   "nama": "SPLU Jl. Ciputat Baru",
+   "lat": -6.2982654,
+   "lon": 106.7396946
+  },
+  {
+   "nama": "SPKLU Bintaro Sektor 9",
+   "lat": -6.2815572,
+   "lon": 106.7027633
+  },
+  {
+   "nama": "SPKLU Voltron Jl. Maleo Raya",
+   "lat": -6.2810331,
+   "lon": 106.7131938
+  },
+  {
+   "nama": "SPKLU ChargePlus (PPCF+HR6)",
+   "lat": -6.27858,
+   "lon": 106.724503
+  },
+  {
+   "nama": "SPKLU Voltron Alam Sutera",
+   "lat": -6.2439356,
+   "lon": 106.652494
+  },
+  {
+   "nama": "SPKLU Chargeplus Raya Serpong KM 7",
+   "lat": -6.257581,
+   "lon": 106.651504
+  },
+  {
+   "nama": "SPKLU Jl. Jombang Raya No.32",
+   "lat": -6.2747296,
+   "lon": 106.7063789
+  },
+  {
+   "nama": "SPKLU Voltron Bintaro Jaya Xchange",
+   "lat": -6.2864097,
+   "lon": 106.7281126
+  },
+  {
+   "nama": "SPKLU Voltron (MJVM+V88)",
+   "lat": -6.3053314,
+   "lon": 106.6333383
+  },
+  {
+   "nama": "SPKLU Dayagreen Jl. Adhyaksa",
+   "lat": -6.2975835,
+   "lon": 106.7767645
+  },
+  {
+   "nama": "SPLU PLN Jl. Kihajar Dewantara",
+   "lat": -6.3004727,
+   "lon": 106.7403511
+  },
+  {
+   "nama": "SPKLU Starvo Jl. Lengkong (PM73)",
+   "lat": -6.2868513,
+   "lon": 106.6543943
+  },
+  {
+   "nama": "SPKLU Voltron CBD Bintaro",
+   "lat": -6.2737563,
+   "lon": 106.709737
+  },
+  {
+   "nama": "SPKLU Voltron Pahlawan Seribu",
+   "lat": -6.2803774,
+   "lon": 106.662163
+  },
+  {
+   "nama": "SPKLU Voltron BSD CBD No.55",
+   "lat": -6.3013879,
+   "lon": 106.6455294
+  },
+  {
+   "nama": "SPKLU VinFast Nusa Loka BSD",
+   "lat": -6.3008031,
+   "lon": 106.6840015
+  },
+  {
+   "nama": "INVI (PPFC+W48)",
+   "lat": -6.273972,
+   "lon": 106.7204132
+  },
+  {
+   "nama": "SPKLU (JP95+RWF)",
+   "lat": -6.3804455,
+   "lon": 106.7097961
+  },
+  {
+   "nama": "SPKLU Dayagreen BSD Sunburst",
+   "lat": -6.2944147,
+   "lon": 106.6643523
+  },
+  {
+   "nama": "SPKLU Chargeplus (MMR5+M5X)",
+   "lat": -6.308255,
+   "lon": 106.657997
+  },
+  {
+   "nama": "SPKLU Voltron Embarcadero",
+   "lat": -6.2818702,
+   "lon": 106.7035096
+  },
+  {
+   "nama": "SPKLU (MQ4P+RVM)",
+   "lat": -6.3429145,
+   "lon": 106.787163
+  },
+  {
+   "nama": "SPKLU Voltron BSD Grand Boulevard",
+   "lat": -6.3002498,
+   "lon": 106.6439713
+  },
+  {
+   "nama": "SPKLU Starvo Jl. Mekar Baru",
+   "lat": -6.3078287,
+   "lon": 106.7708762
+  },
+  {
+   "nama": "SPKLU Teison Jl. Palem Indah",
+   "lat": -6.2850377,
+   "lon": 106.7158119
+  },
+  {
+   "nama": "SPKLU BMW Jl. Bukit Golf",
+   "lat": -6.2812978,
+   "lon": 106.6522315
+  },
+  {
+   "nama": "Terra Charge Ruko Sektor 1.3 BSD",
+   "lat": -6.305468,
+   "lon": 106.683637
+  },
+  {
+   "nama": "SPKLU SPBU Pertamina 34-15311",
+   "lat": -6.3215872,
+   "lon": 106.6409508
+  },
+  {
+   "nama": "Terra Charge Pasar Modern BSD",
+   "lat": -6.304294,
+   "lon": 106.685088
+  },
+  {
+   "nama": "BlueCharge Trans Optima",
+   "lat": -6.3497765,
+   "lon": 106.7660586
+  },
+  {
+   "nama": "SPLU PLN Cinere",
+   "lat": -6.3470995,
+   "lon": 106.7747662
+  },
+  {
+   "nama": "SPKLU Voltron (MJFF+729)",
+   "lat": -6.3268433,
+   "lon": 106.6225817
+  },
+  {
+   "nama": "SPKLU Dayagreen Jl. Raya Bojongsari",
+   "lat": -6.3920842,
+   "lon": 106.7437393
+  },
+  {
+   "nama": "SPKLU Terra Charge Jl. Moh. Husni Thamrin",
+   "lat": -6.2744847,
+   "lon": 106.7243287
+  },
+  {
+   "nama": "SPKLU Astra Otoparts BSD",
+   "lat": -6.2989629,
+   "lon": 106.6647457
+  },
+  {
+   "nama": "SPKLU Starvo Jl. Pengairan",
+   "lat": -6.2856439,
+   "lon": 106.6959964
+  },
+  {
+   "nama": "SPKLU Dayagreen Ocean BSD",
+   "lat": -6.2930838,
+   "lon": 106.6670359
+  }
+ ],
+ "ahp": [
+  [
+   1,
+   7,
+   3
+  ],
+  [
+   0.14285714285714285,
+   1,
+   0.3333333333333333
+  ],
+  [
+   0.3333333333333333,
+   3,
+   1
+  ]
+ ],
+ "info": {
+  "sumber_spklu": "Google Maps, pencarian 'SPKLU' dan 'stasiun pengisian kendaraan listrik' (diakses 10 Desember 2026)",
+  "sumber_parkir": "Poligon parkir OpenStreetMap; jika tidak tersedia, estimasi dari citra satelit Esri World Imagery"
+ }
+}

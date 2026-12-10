@@ -1,0 +1,167 @@
+CARA MENJALANKAN DAN MENGGUNAKAN APLIKASI SPK PEMILIHAN LOKASI SPKLU
+(Metode AHP + TOPSIS) - Kelompok 1
+====================================================================
+
+Lokasi aplikasi:
+C:\Users\Soleh\Documents\Tugas Kuliah Sistem Pengambil Keputusan\Project_SPKLU_Tangsel\aplikasi_spk_spklu
+
+
+A. MENJALANKAN APLIKASI
+-----------------------
+
+Langkah 1 - Buka folder aplikasi
+   Buka File Explorer, lalu masuk ke:
+   Documents > Tugas Kuliah Sistem Pengambil Keputusan > Project_SPKLU_Tangsel > aplikasi_spk_spklu
+
+Langkah 2 - Buka PowerShell di folder itu
+   Klik kanan di area kosong folder, lalu pilih "Open in Terminal".
+   Pastikan baris di PowerShell berakhiran:
+   ...\Project_SPKLU_Tangsel\aplikasi_spk_spklu>
+
+   (Cara lain: buka PowerShell dari menu Start, ketik perintah berikut, lalu tekan Enter:
+    cd "C:\Users\Soleh\Documents\Tugas Kuliah Sistem Pengambil Keputusan\Project_SPKLU_Tangsel\aplikasi_spk_spklu")
+
+Langkah 3 - Jalankan aplikasi
+   Ketik perintah berikut, lalu tekan Enter:
+
+   .venv\Scripts\python.exe app.py
+
+   Tunggu sampai muncul tulisan:
+   Running on http://127.0.0.1:5000
+
+Langkah 4 - Buka aplikasi di browser
+   Buka Chrome atau Edge, lalu ketik alamat ini di address bar:
+
+   http://127.0.0.1:5000
+
+   Halaman Dashboard SPK Lokasi SPKLU akan tampil.
+
+PENTING: - Jangan tutup jendela PowerShell selama aplikasi dipakai.
+           Jika PowerShell ditutup, aplikasi ikut berhenti.
+         - Komputer perlu tersambung internet agar peta bisa tampil.
+           Tanpa internet, tabel dan perhitungan tetap bisa dipakai.
+
+
+B. MENGGUNAKAN APLIKASI
+-----------------------
+Menu ada di bagian atas: Dashboard, Data Lokasi, Bobot AHP,
+Perhitungan, Hasil & Sensitivitas, Tentang.
+
+1. Melihat hasil rekomendasi (menu Dashboard)
+   a. Lihat 4 kartu di bagian atas: jumlah calon lokasi, jumlah SPKLU
+      yang sudah ada, nilai CR AHP, dan rekomendasi utama TOPSIS.
+   b. Lihat peta:
+      - penanda MERAH  = SPKLU yang sudah ada
+      - penanda BIRU   = calon lokasi
+      - penanda KUNING = lokasi peringkat 1
+   c. Klik salah satu penanda untuk melihat jarak ke SPKLU terdekat,
+      luas parkir, dan nilai TOPSIS lokasi itu.
+   d. Di sebelah kanan peta ada grafik peringkat TOPSIS, dan di bawahnya
+      ada "Catatan analisis".
+
+2. Menambah calon lokasi baru (menu Data Lokasi)
+   a. Cari koordinat lokasi di Google Maps: klik kanan pada lokasi,
+      lalu klik angka koordinat yang muncul (otomatis tersalin).
+      Contoh: -6.3456, 106.6789 -> angka pertama = Latitude,
+      angka kedua = Longitude.
+   b. Isi formulir "Tambah lokasi": Nama, Kecamatan, Jenis gedung,
+      Latitude, Longitude, Luas parkir (m2), dan Sumber data parkir.
+   c. Klik tombol "Simpan".
+   d. Muncul pesan hijau berisi jarak ke SPKLU terdekat yang dihitung
+      otomatis oleh aplikasi. Peringkat langsung diperbarui.
+   e. Jika muncul pesan merah, periksa lagi isian (koordinat dan luas
+      parkir harus berupa angka; gunakan TITIK untuk desimal).
+
+3. Mengubah data lokasi (menu Data Lokasi)
+   a. Pada tabel "Daftar calon lokasi", klik tombol "Ubah" di baris
+      lokasi yang ingin diubah.
+   b. Data akan muncul di formulir atas. Perbaiki nilainya
+      (misalnya luas parkir hasil survei lapangan).
+   c. Klik "Simpan". Klik "Batal" jika tidak jadi mengubah.
+
+4. Menghapus lokasi (menu Data Lokasi)
+   a. Klik tombol "Hapus" di baris lokasi, lalu klik OK.
+   b. Data minimal harus 2 lokasi; aplikasi menolak jika tinggal 2.
+
+5. Mengembalikan data awal (menu Data Lokasi)
+   Klik tombol "Kembalikan data awal", lalu klik OK, untuk mengembalikan 15 calon
+   lokasi dan bobot AHP seperti semula (berguna setelah uji coba).
+
+6. Mengubah bobot kriteria (menu Bobot AHP)
+   a. Lihat matriks perbandingan, bobot, dan nilai CR dari jurnal.
+   b. Untuk mencoba penilaian lain, isi 3 kotak di bagian bawah:
+      - C1 terhadap C2 (jarak vs luas parkir)
+      - C1 terhadap C3 (jarak vs jenis gedung)
+      - C2 terhadap C3 (luas parkir vs jenis gedung)
+      Gunakan skala Saaty 1-9. Untuk nilai kebalikan pakai desimal,
+      misalnya 1/3 ditulis 0.333.
+   c. Klik "Hitung ulang". Bobot, CR, dan peringkat ikut berubah.
+   d. Jika muncul label merah "penilaian perlu diperbaiki" (CR >= 0,10),
+      ubah lagi nilainya sampai konsisten.
+
+7. Melihat langkah perhitungan (menu Perhitungan)
+   a. Bagian A: perhitungan cara jurnal (rating sub-kriteria).
+   b. Bagian B: TOPSIS lengkap, mulai dari matriks keputusan (X),
+      normalisasi (R), terbobot (Y), solusi ideal (A+ dan A-),
+      jarak D+ dan D-, sampai nilai preferensi Ci dan peringkat.
+   Angka di halaman ini sama dengan dokumen Perhitungan Manual.
+
+8. Melihat hasil akhir dan mencetak (menu Hasil & Sensitivitas)
+   a. Lihat tabel perbandingan peringkat cara jurnal vs TOPSIS dan
+      nilai korelasi Spearman.
+   b. Lihat tabel uji sensitivitas: siapa juara jika bobot tiap
+      kriteria diubah dari 0,1 sampai 0,9.
+   c. Klik tombol kuning "Cetak / Simpan PDF". Pada jendela cetak,
+      pilih Destination: "Save as PDF", lalu klik Save.
+
+9. Melihat identitas kelompok dan sumber data (menu Tentang)
+
+
+C. MENGHENTIKAN APLIKASI
+------------------------
+
+Langkah 1 - Kembali ke jendela PowerShell.
+Langkah 2 - Tekan tombol Ctrl + C.
+Langkah 3 - Tutup jendela PowerShell bila sudah tidak dipakai.
+
+
+D. MENJALANKAN DI KOMPUTER LAIN (misalnya laptop anggota kelompok)
+------------------------------------------------------------------
+
+Langkah 1 - Pasang Python 3.10 atau lebih baru dari https://www.python.org
+            (saat instalasi centang "Add python.exe to PATH").
+Langkah 2 - Unduh kode dari GitHub:
+            https://github.com/solehhudinthaib-source/SPK_Lokasi_SPKLU_Tangsel
+            klik tombol hijau "Code" > "Download ZIP", lalu ekstrak.
+Langkah 3 - Buka PowerShell di folder aplikasi_spk_spklu (lihat bagian A).
+Langkah 4 - Buat lingkungan Python dan pasang pustaka (cukup sekali):
+
+            python -m venv .venv
+            .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Langkah 5 - Jalankan seperti bagian A Langkah 3 dan 4.
+
+
+E. JIKA ADA MASALAH
+-------------------
+
+1. Muncul tulisan "tidak dikenali" / "not recognized"
+   Folder PowerShell belum benar. Ulangi bagian A Langkah 2 dan pastikan
+   posisinya di folder aplikasi_spk_spklu.
+
+2. Muncul "ModuleNotFoundError: No module named 'flask'"
+   Pustaka belum terpasang. Jalankan bagian D Langkah 4.
+
+3. Browser menampilkan "This site can't be reached"
+   Aplikasi belum berjalan atau PowerShell sudah ditutup.
+   Ulangi bagian A Langkah 3, lalu muat ulang (refresh) browser.
+
+4. Peta kosong / abu-abu
+   Tidak ada koneksi internet. Sambungkan internet lalu refresh.
+
+5. Muncul "Address already in use" / port 5000 sudah dipakai
+   Aplikasi masih berjalan di jendela PowerShell lain. Tutup jendela
+   itu (Ctrl + C), lalu jalankan ulang.
+
+6. Data berantakan setelah uji coba
+   Buka menu Data Lokasi, klik "Kembalikan data awal".
