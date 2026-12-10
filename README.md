@@ -29,6 +29,8 @@ Aplikasi web ini membantu memilih lokasi Stasiun Pengisian Kendaraan Listrik Umu
 | `CARA_MENJALANKAN_APLIKASI.txt` | Langkah menjalankan dan menggunakan aplikasi |
 | `ManualBook_...pdf/.docx` | Manual book aplikasi |
 | `Perhitungan_Manual_...pdf/.docx` | Perhitungan manual AHP, cara jurnal, dan TOPSIS |
+| `Presentasi_SPK_SPKLU_Kelompok1.pptx` | Slide presentasi (12 slide, dengan catatan pembicara) |
+| `presentasi/` | Script pembuat slide (pptxgenjs) dan gambar |
 | `data/` | Data calon lokasi (CSV) dan koordinat SPKLU yang sudah ada |
 | `dokumen/` | Script pembuat dokumen Word (docx-js) |
 | `screenshot/` | Tangkapan layar aplikasi |
