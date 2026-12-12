@@ -44,7 +44,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe app.py
 ```
-Lalu buka http://127.0.0.1:5000. Panduan lengkapnya ada di [CARA_MENJALANKAN_APLIKASI.txt](CARA_MENJALANKAN_APLIKASI.txt).
+Lalu buka [http://127.0.0.1:5000](http://127.0.0.1:5000) di browser. Panduan lengkapnya ada di [CARA_MENJALANKAN_APLIKASI.txt](CARA_MENJALANKAN_APLIKASI.txt).
 
 ## Daftar pustaka
 - Krisnayani, N. M. G. A., dkk. (2025). Perancangan SPKLU sepeda motor listrik dan pemilihan lokasi pemasangan di Bali Selatan. *Jurnal SPEKTRUM*, 12(4).

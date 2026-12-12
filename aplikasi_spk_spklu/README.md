@@ -18,7 +18,7 @@ Dibuat oleh Kelompok 1, mata kuliah Sistem Pengambil Keputusan, Universitas Pamu
 ```
 .venv\Scripts\python.exe app.py
 ```
-Lalu buka http://127.0.0.1:5000
+Lalu buka [http://127.0.0.1:5000](http://127.0.0.1:5000) di browser
 
 Jika folder `.venv` belum ada, buat dulu:
 ```
