@@ -74,10 +74,10 @@ function sampul(judul, sub, kutip) {
     cv('TAHUN 2026', { bold: true, size: 26 }),
   ];
 }
-function buatDokumen(judulDok, footerTeks, cover, isi) {
+function buatDokumen(judulDok, footerTeks, cover, isi, opsi = {}) {
   const page = { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } };
   return new Document({
-    creator: 'Kelompok 1', title: judulDok,
+    creator: 'Kelompok 1', title: judulDok, ...(opsi.features ? { features: opsi.features } : {}),
     styles: {
       default: { document: { run: { font: 'Times New Roman', size: 24 } } },
       paragraphStyles: [

@@ -27,12 +27,13 @@ Aplikasi web ini membantu memilih lokasi Stasiun Pengisian Kendaraan Listrik Umu
 |---|---|
 | `aplikasi_spk_spklu/` | Aplikasi Flask (peta Leaflet, CRUD lokasi, AHP, TOPSIS, sensitivitas) |
 | `CARA_MENJALANKAN_APLIKASI.txt` | Langkah menjalankan dan menggunakan aplikasi |
+| `Laporan_Project_SPK_SPKLU_Kelompok1.pdf/.docx` | Laporan project lengkap |
 | `ManualBook_...pdf/.docx` | Manual book aplikasi |
 | `Perhitungan_Manual_...pdf/.docx` | Perhitungan manual AHP, cara jurnal, dan TOPSIS |
 | `Presentasi_SPK_SPKLU_Kelompok1.pptx` | Slide presentasi (12 slide, dengan catatan pembicara) |
 | `presentasi/` | Script pembuat slide (pptxgenjs) dan gambar |
 | `data/` | Data calon lokasi (CSV) dan koordinat SPKLU yang sudah ada |
-| `dokumen/` | Script pembuat dokumen Word (docx-js) |
+| `dokumen/`, `laporan/` | Script pembuat dokumen Word (docx-js) dan gambar laporan |
 | `screenshot/` | Tangkapan layar aplikasi |
 
 ## Menjalankan
